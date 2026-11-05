@@ -16,7 +16,7 @@ async function renderBookings() {
   // 5. Attach click listeners to each "Cancel" button that call
   //    handleCancelClick(bookingId)
 
-  container.innerHTML = "<p>TODO: implement renderBookings()</p>";
+  container.innerHTML = "<p>TODO: implement renderBookings()</p> - already done";
   try {
     const bookings = await getBookings();
     const rooms = await getRooms();

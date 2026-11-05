@@ -52,7 +52,7 @@ function handleBookingSubmit(event) {
   //    and consider resetting the form with event.target.reset()
   // 5. On failure, show an error message in statusEl (add class "error")
 
-  statusEl.textContent = "TODO: implement handleBookingSubmit()";
+  statusEl.textContent = "TODO: implement handleBookingSubmit() - already done";
   return submitBooking(event, statusEl);
 }
 
