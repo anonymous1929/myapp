@@ -29,7 +29,7 @@ router.get("/", (req, res) => {
   const bookings = readData("bookings.json");
   return res.json(bookings);
 
-  res.status(501).json({ error: "Not implemented yet" });
+  // res.status(501).json({ error: "Not implemented yet" });
 });
 
 // POST /api/bookings
@@ -45,6 +45,7 @@ router.post("/", (req, res) => {
   // 6. res.status(201).json(newBooking)
 
   const { roomId, clubName, date, startTime, endTime, purpose = "" } = req.body || {};
+  /* Stage 2 checked these fields here. validateBookingDetails now checks them for both POST and PUT.
   const requiredFields = [roomId, clubName, date, startTime, endTime];
 
   if (requiredFields.some((value) => typeof value !== "string" || !value.trim())) {
@@ -56,6 +57,7 @@ router.post("/", (req, res) => {
   if (typeof purpose !== "string") {
     return res.status(400).json({ error: "purpose must be a string." });
   }
+  */
 
   const validationError = validateBookingDetails(req.body);
   if (validationError) {
@@ -75,7 +77,7 @@ router.post("/", (req, res) => {
   writeData("bookings.json", bookings);
   return res.status(201).json(newBooking);
 
-  res.status(501).json({ error: "Not implemented yet" });
+  // res.status(501).json({ error: "Not implemented yet" });
 });
 
 // DELETE /api/bookings/:id
@@ -97,7 +99,7 @@ router.delete("/:id", (req, res) => {
   writeData("bookings.json", filteredBookings);
   return res.status(200).json({ message: "Booking canceled" });
 
-  res.status(501).json({ error: "Not implemented yet" });
+  // res.status(501).json({ error: "Not implemented yet" });
 });
 
 router.put("/:id", (req, res) => {

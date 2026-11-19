@@ -15,6 +15,7 @@
 //   Examples are shown in the comments below each function.
 
 // ---------- Mock data used only in Stage 1 ----------
+/* Stage 1 used these examples before room and booking data came from Express.
 const MOCK_ROOMS = [
   {
     id: "r1",
@@ -33,6 +34,7 @@ const MOCK_ROOMS = [
 ];
 
 let MOCK_BOOKINGS = [];
+*/
 
 // ---------- Rooms ----------
 
@@ -40,7 +42,7 @@ async function getRooms() {
   return requestApi("/api/rooms");
 
   // STAGE 1 (current):
-  return MOCK_ROOMS;
+  // return MOCK_ROOMS;
 
   // STAGE 3: replace the line above with:
   // const response = await fetch("/api/rooms");
@@ -51,7 +53,7 @@ async function getRoomById(id) {
   return requestApi(`/api/rooms/${encodeURIComponent(id)}`);
 
   // STAGE 1 (current):
-  return MOCK_ROOMS.find((room) => room.id === id);
+  // return MOCK_ROOMS.find((room) => room.id === id);
 
   // STAGE 3: replace the two lines above with:
   // const response = await fetch(`/api/rooms/${id}`);
@@ -65,6 +67,7 @@ async function getBookings() {
   // TODO (Stage 3): fetch("/api/bookings") and return the parsed JSON
   return requestApi("/api/bookings");
 
+  /* Stage 1 loaded demo bookings from browser storage.
   const savedBookings = localStorage.getItem("uh-room-bookings-demo");
   if (savedBookings !== null) {
     const bookings = JSON.parse(savedBookings);
@@ -74,6 +77,7 @@ async function getBookings() {
     MOCK_BOOKINGS = bookings;
   }
   return MOCK_BOOKINGS;
+  */
 }
 
 async function createBooking(bookingData) {
@@ -93,6 +97,7 @@ async function createBooking(bookingData) {
     body: JSON.stringify(bookingData),
   });
 
+  /* Stage 1 saved new bookings in this browser.
   await getBookings();
   const booking = {
     ...bookingData,
@@ -102,6 +107,7 @@ async function createBooking(bookingData) {
   localStorage.setItem("uh-room-bookings-demo", JSON.stringify(bookings));
   MOCK_BOOKINGS = bookings;
   return booking;
+  */
 }
 
 async function deleteBooking(id) {
@@ -111,10 +117,12 @@ async function deleteBooking(id) {
     method: "DELETE",
   });
 
+  /* Stage 1 canceled bookings in this browser.
   await getBookings();
   const bookings = MOCK_BOOKINGS.filter((booking) => booking.id !== id);
   localStorage.setItem("uh-room-bookings-demo", JSON.stringify(bookings));
   MOCK_BOOKINGS = bookings;
+  */
 }
 
 async function requestApi(url, options) {

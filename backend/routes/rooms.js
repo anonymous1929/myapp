@@ -34,7 +34,7 @@ router.get("/:id", (req, res) => {
 
   return res.json(room);
 
-  res.status(501).json({ error: "Not implemented yet" });
+  // res.status(501).json({ error: "Not implemented yet" });
 });
 
 module.exports = router;

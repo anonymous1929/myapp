@@ -52,7 +52,7 @@ function handleBookingSubmit(event) {
   //    and consider resetting the form with event.target.reset()
   // 5. On failure, show an error message in statusEl (add class "error")
 
-  statusEl.textContent = "TODO: implement handleBookingSubmit() - already done";
+  // statusEl.textContent = "TODO: implement handleBookingSubmit() - already done";
   return submitBooking(event, statusEl);
 }
 
@@ -98,7 +98,7 @@ async function submitBooking(event, statusEl) {
   submitButton.disabled = true;
   submitButton.textContent = "Saving booking...";
   try {
-    console.log("Stage 1 booking:", bookingData);
+    // console.log("Stage 1 booking:", bookingData);
     if (editingBookingId) {
       await updateBooking(editingBookingId, bookingData);
       statusEl.textContent = "Booking updated.";
